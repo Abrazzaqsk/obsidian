@@ -22,7 +22,6 @@ agent_bump.txt
 
 # ── Config with secrets ───────────────────────────────────────────────────────
 config.json
-.env
 *.key
 *.pem
 
@@ -50,7 +49,8 @@ nmap_*
 nuclei_output*
 
 # ── Editor ────────────────────────────────────────────────────────────────────
-.vscode/
 .idea/
 *.swp
 *.swo
+config.bat
+node_modules
