@@ -1,0 +1,35 @@
+version: "3.8"
+
+services:
+  obsidian:
+    build: 
+      context: .
+      dockerfile: Dockerfile
+    container_name: obsidian-vapt
+    # This prevents the container from immediately stopping if ran without run args
+    # You can override this using `docker-compose run obsidian --target example.com`
+    command: ["-h"]
+    volumes:
+      # Map internal task directories to the local host so you don't lose recon/finding data when the container dies
+      - ./recon:/opt/obsidian/recon
+      - ./findings:/opt/obsidian/findings
+      - ./reports:/opt/obsidian/reports
+    environment:
+      # === LLM Provider Configuration ===
+      # Supported: ollama, claude, openai, grok, mlx
+      - BRAIN_PROVIDER=ollama
+      
+      # If using Ollama running on your Mac/Host machine, use host.docker.internal to route out of the docker network
+      - OLLAMA_HOST=http://host.docker.internal:11434
+      
+      # === Cloud API Keys ===
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - XAI_API_KEY=${XAI_API_KEY:-}
+      
+      # === Recon API Keys ===
+      - CHAOS_API_KEY=${CHAOS_API_KEY:-}
+    
+    # Enables proper resolution of host.docker.internal on Linux environments (native on Mac/Win)
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
